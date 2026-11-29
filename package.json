@@ -1,0 +1,23 @@
+{
+  "name": "kirana-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kirana AI — Your Smart Kirana Business Assistant (Web & Android Mobile Monorepo)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "scripts": {
+    "dev:web": "npm run dev --workspace=apps/web",
+    "build:web": "npm run build --workspace=apps/web",
+    "dev:mobile": "npm run start --workspace=apps/mobile",
+    "typecheck:shared": "npm run typecheck --workspace=packages/shared",
+    "typecheck:web": "npm run typecheck --workspace=apps/web",
+    "typecheck:mobile": "npm run typecheck --workspace=apps/mobile",
+    "typecheck": "npm run typecheck:shared && npm run typecheck:web && npm run typecheck:mobile"
+  }
+}

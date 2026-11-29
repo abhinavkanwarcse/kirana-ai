@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile AI Assistant — Kirana AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087A50',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DDF5E9',
+        'on-primary-container': '#002112',
+        'secondary': '#0F7A4F',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C0FFD7',
+        'on-secondary-container': '#002111',
+        'fresh-green': '#16A36A',
+        'soft-mint': '#DDF5E9',
+        'surface': '#E4F5EF',
+        'on-surface': '#18231F',
+        'on-surface-variant': '#435048',
+        'muted-text': '#64726A',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EDF7F3',
+        'surface-container': '#D9EFE6',
+        'surface-container-high': '#CBE7DC',
+        'outline': '#7A8C82',
+        'outline-variant': '#C2DFD3',
+        'sidebar': '#053B27',
+        'on-sidebar': '#FFFFFF',
+        'sidebar-muted': '#A7F3D0',
+        'sidebar-hover': '#0A5237',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF5E9',
+        'on-success-container': '#003822',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'royal-blue': '#1D4ED8',
+        'royal-blue-container': '#DBEAFE',
+        'on-royal-blue-container': '#1E3A8A',
+        'saffron': '#C2410C',
+        'saffron-container': '#FFEDD5',
+        'on-saffron-container': '#7C2D12',
+        'violet': '#6D28D9',
+        'violet-container': '#EDE9FE',
+        'on-violet-container': '#4C1D95',
+        'teal': '#0F766E',
+        'teal-container': '#CCFBF1',
+        'on-teal-container': '#134E4A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-40" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- AI Assistant Header -->
+    <header class="bg-sidebar text-on-sidebar px-lg py-md flex items-center justify-between sticky top-0 z-20 shadow-sm">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-violet to-royal-blue text-on-primary shrink-0 shadow-sm">
+          <span class="material-symbols-outlined">auto_awesome</span>
+        </span>
+        <div>
+          <h1 class="font-headline text-title-lg text-on-sidebar leading-tight" data-design-text-token="title-lg">Kirana AI Assistant</h1>
+          <p class="font-body text-body-sm text-sidebar-muted flex items-center gap-xs">
+            <span class="inline-block w-2 h-2 rounded-full bg-fresh-green"></span>
+            <span>Ready • Speaks 9 languages</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-xs">
+        <button type="button" aria-label="Change language" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-sidebar-hover text-on-sidebar font-label text-label-sm">
+          <span class="material-symbols-outlined text-sidebar-muted">translate</span>
+          <span>EN / हि</span>
+        </button>
+        <button type="button" aria-label="Conversation history" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sidebar-hover text-on-sidebar">
+          <span class="material-symbols-outlined">history</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Chat Messages -->
+    <main class="px-lg py-lg flex flex-col gap-md flex-1">
+
+      <!-- Welcome Card -->
+      <div class="bg-gradient-to-br from-violet-container via-surface-container-lowest to-teal-container/50 border border-violet/20 rounded-lg p-md flex items-start gap-sm shadow-sm">
+        <span class="material-symbols-outlined text-violet shrink-0 mt-0.5">waving_hand</span>
+        <div>
+          <p class="font-title text-title-md text-on-violet-container">Namaste Rajesh ji!</p>
+          <p class="font-body text-body-sm text-on-surface-variant mt-xs text-pretty">Ask me about today&#39;s sales, low-stock items, expenses, or customer udhaar in English, Hindi, or your local language.</p>
+        </div>
+      </div>
+
+      <!-- User Message 1 -->
+      <div class="flex justify-end">
+        <div class="max-w-[82%] bg-primary text-on-primary rounded-lg rounded-br-sm px-md py-sm shadow-sm">
+          <p class="font-body text-body-md">Aaj kitni sale hui?</p>
+          <p class="font-label text-label-sm text-primary-container text-right mt-xs tabular-nums">11:40 AM</p>
+        </div>
+      </div>
+
+      <!-- AI Response 1 -->
+      <div class="flex justify-start">
+        <div class="max-w-[88%] bg-surface-container-lowest border border-outline-variant rounded-lg rounded-bl-sm p-md shadow-sm flex flex-col gap-sm">
+          <p class="font-body text-body-md text-on-surface text-pretty">Today&#39;s total sales are <strong class="text-primary tabular-nums">₹12,450</strong> across <strong class="tabular-nums">38 orders</strong> (+14.2% vs yesterday).</p>
+          <div class="grid grid-cols-3 gap-xs bg-surface-container-low rounded-md p-sm text-center">
+            <div class="bg-royal-blue-container/60 rounded-sm py-xs">
+              <p class="font-label text-label-sm text-on-royal-blue-container">UPI</p>
+              <p class="font-title text-title-md text-royal-blue tabular-nums">₹7,820</p>
+            </div>
+            <div class="bg-teal-container/60 rounded-sm py-xs">
+              <p class="font-label text-label-sm text-on-teal-container">Cash</p>
+              <p class="font-title text-title-md text-teal tabular-nums">₹3,410</p>
+            </div>
+            <div class="bg-saffron-container/60 rounded-sm py-xs">
+              <p class="font-label text-label-sm text-on-saffron-container">Udhaar</p>
+              <p class="font-title text-title-md text-saffron tabular-nums">₹1,220</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Message 2 -->
+      <div class="flex justify-end">
+        <div class="max-w-[82%] bg-primary text-on-primary rounded-lg rounded-br-sm px-md py-sm shadow-sm">
+          <p class="font-body text-body-md">Ramesh ka udhaar kitna hai?</p>
+          <p class="font-label text-label-sm text-primary-container text-right mt-xs tabular-nums">11:44 AM</p>
+        </div>
+      </div>
+
+      <!-- AI Response 2 + Confirmation Card -->
+      <div class="flex flex-col gap-sm max-w-[92%]">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg rounded-bl-sm p-md shadow-sm">
+          <p class="font-body text-body-md text-on-surface text-pretty">Ramesh Kumar has <strong class="text-saffron tabular-nums">₹1,450</strong> pending (due since 12 days). Would you like me to send a polite payment reminder?</p>
+        </div>
+
+        <!-- Shopkeeper Approval Confirmation Card -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-lg border-2 border-violet/30 p-md shadow-sm flex flex-col gap-sm">
+          <header class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-violet">verified_user</span>
+              <h2 class="font-title text-title-md text-on-surface">Confirm Action</h2>
+            </div>
+            <span class="px-sm py-xs rounded-full bg-saffron-container text-on-saffron-container font-label text-label-sm">Needs Approval</span>
+          </header>
+          <div class="bg-surface-container-low rounded-md p-sm">
+            <p class="font-title text-title-md text-on-surface">WhatsApp Udhaar Reminder</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-xs">To: Ramesh Kumar (+91 98230 •••12)</p>
+            <p class="font-body text-body-sm text-on-surface mt-xs italic">&#34;Namaste Ramesh ji, ₹1,450 is pending at Sharma Kirana Store. Please pay via UPI when convenient.&#34;</p>
+          </div>
+          <footer class="flex items-center justify-end gap-sm pt-xs">
+            <button type="button" class="px-md py-sm rounded-md bg-surface-container-low text-on-surface font-label text-label-md">Edit</button>
+            <button type="button" class="inline-flex items-center gap-xs px-md py-sm rounded-md bg-primary text-on-primary font-label text-label-md">
+              <span class="material-symbols-outlined">send</span>
+              <span>Approve &amp; Send</span>
+            </button>
+          </footer>
+        </article>
+      </div>
+
+      <!-- Suggested Prompts -->
+      <section aria-label="Suggested prompts" class="flex flex-col gap-xs pt-xs">
+        <p class="font-label text-label-sm text-on-surface-variant">Suggested prompts</p>
+        <div class="flex flex-wrap gap-xs">
+          <button type="button" class="px-md py-xs rounded-full bg-saffron-container text-on-saffron-container font-label text-label-sm">Show me low-stock products</button>
+          <button type="button" class="px-md py-xs rounded-full bg-royal-blue-container text-on-royal-blue-container font-label text-label-sm">What were my expenses this week?</button>
+          <button type="button" class="px-md py-xs rounded-full bg-teal-container text-on-teal-container font-label text-label-sm">Which products sold the most today?</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Input + Mic Bar -->
+    <div class="fixed bottom-16 inset-x-0 bg-surface-container-lowest border-t border-outline-variant px-lg py-sm flex items-center gap-sm z-20">
+      <button type="button" aria-label="Voice input" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-violet-container text-violet shrink-0">
+        <span class="material-symbols-outlined">mic</span>
+      </button>
+      <input type="text" placeholder="Ask Kirana AI in any language..." class="flex-1 px-md py-sm rounded-full bg-surface-container-low border border-outline-variant text-on-surface placeholder:text-muted-text font-body text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary outline-none">
+      <button type="button" aria-label="Send message" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary text-on-primary shrink-0">
+        <span class="material-symbols-outlined">send</span>
+      </button>
+    </div>
+
+    <!-- Fixed Android Bottom Navigation -->
+    <nav aria-label="Bottom navigation" class="fixed bottom-0 inset-x-0 bg-surface-container-lowest border-t border-outline-variant px-xs py-sm grid grid-cols-5 z-30">
+      <a href="../mobile-home/MobileHomeDashboard.html" class="flex flex-col items-center gap-xs text-on-surface-variant">
+        <span class="material-symbols-outlined">home</span>
+        <span class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../mobile-billing/MobileBillingPOS.html" class="flex flex-col items-center gap-xs text-on-surface-variant">
+        <span class="material-symbols-outlined">point_of_sale</span>
+        <span class="font-label text-label-sm">Billing</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-xs text-on-surface-variant">
+        <span class="material-symbols-outlined">inventory_2</span>
+        <span class="font-label text-label-sm">Inventory</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-xs text-on-surface-variant">
+        <span class="material-symbols-outlined">group</span>
+        <span class="font-label text-label-sm">Customers</span>
+      </a>
+      <a href="#" aria-current="page" class="flex flex-col items-center gap-xs text-primary">
+        <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+        <span class="font-label text-label-sm font-semibold">AI Assistant</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

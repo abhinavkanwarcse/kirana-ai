@@ -1,0 +1,7 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Kirana AI logo">
+              <rect width="36" height="36" rx="10" fill="#16A36A"></rect>
+              <path d="M9 14.5L11.5 9.5H24.5L27 14.5" stroke="#DDF5E9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M8.5 14.5C8.5 16.433 10.067 18 12 18C13.933 18 15.5 16.433 15.5 14.5C15.5 16.433 17.067 18 19 18C20.933 18 22.5 16.433 22.5 14.5C22.5 16.433 24.067 18 26 18C27.1046 18 28 17.1046 28 16V14.5H8.5Z" fill="#DDF5E9"></path>
+              <path d="M11 18V26.5H25V18" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M18 20.5L18.8 22.7L21 23.5L18.8 24.3L18 26.5L17.2 24.3L15 23.5L17.2 22.7L18 20.5Z" fill="#16A36A"></path>
+            </svg>
