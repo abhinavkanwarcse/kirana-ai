@@ -9,7 +9,7 @@ import {
   Modal,
   Alert,
 } from 'react-native';
-import { Search, CheckCircle2, UserCheck, X } from 'lucide-react-native';
+import { Search, CheckCircle2, UserCheck, QrCode, X } from 'lucide-react-native';
 import {
   colors,
   radii,
@@ -23,6 +23,7 @@ import {
 } from '@kirana/shared';
 import { supabase } from '../../src/lib/supabase';
 import { useMobileShop } from '../../src/lib/shop-context';
+import { UpiQrModal } from '../../src/components/UpiQrModal';
 
 interface CartItem {
   product: Product;
@@ -38,6 +39,7 @@ export default function MobileBillingScreen() {
   const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
   const [customerModal, setCustomerModal] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('upi');
+  const [qrModalOpen, setQrModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [idempotencyKey, setIdempotencyKey] = useState(() => `mob-${Date.now()}-${Math.random()}`);
 
@@ -212,18 +214,41 @@ export default function MobileBillingScreen() {
             </View>
           </View>
 
-          <TouchableOpacity
-            style={[styles.completeBtn, submitting && { opacity: 0.6 }]}
-            disabled={submitting}
-            onPress={handleCompleteSale}
-          >
-            <CheckCircle2 color={colors.onPrimary} size={18} />
-            <Text style={styles.completeBtnText}>
-              {submitting ? 'Completing...' : `Complete Sale • ${formatINR(totalAmount)}`}
-            </Text>
-          </TouchableOpacity>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            {paymentMethod === 'upi' && (
+              <TouchableOpacity
+                style={[styles.completeBtn, { flex: 1, backgroundColor: colors.royalBlueContainer }]}
+                onPress={() => setQrModalOpen(true)}
+              >
+                <QrCode color={colors.royalBlue} size={18} />
+                <Text style={[styles.completeBtnText, { color: colors.royalBlue }]}>Show UPI QR</Text>
+              </TouchableOpacity>
+            )}
+            <TouchableOpacity
+              style={[styles.completeBtn, { flex: 2 }, submitting && { opacity: 0.6 }]}
+              disabled={submitting}
+              onPress={handleCompleteSale}
+            >
+              <CheckCircle2 color={colors.onPrimary} size={18} />
+              <Text style={styles.completeBtnText}>
+                {submitting ? 'Completing...' : `Complete • ${formatINR(totalAmount)}`}
+              </Text>
+            </TouchableOpacity>
+          </View>
         </View>
       )}
+
+      <UpiQrModal
+        visible={qrModalOpen}
+        upiId={shop?.upi_id}
+        shopName={shop?.name ?? 'Kirana Store'}
+        amount={totalAmount}
+        onClose={() => setQrModalOpen(false)}
+        onConfirmPaid={() => {
+          setQrModalOpen(false);
+          handleCompleteSale();
+        }}
+      />
 
       {/* Customer Picker Modal */}
       <Modal visible={customerModal} animationType="slide" transparent>

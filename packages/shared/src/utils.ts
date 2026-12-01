@@ -60,3 +60,19 @@ export function calculateProfitMetrics(params: {
     netMarginPct,
   };
 }
+
+/**
+ * Build a standard NPCI UPI deep-link URI for dynamic QR code generation.
+ */
+export function buildUpiPaymentUri(params: {
+  upiId: string;
+  shopName: string;
+  amount: number;
+  note?: string;
+}): string {
+  const pa = params.upiId.trim();
+  const pn = encodeURIComponent(params.shopName.trim() || 'Kirana Store');
+  const am = Math.max(0, params.amount).toFixed(2);
+  const tn = encodeURIComponent(params.note?.trim() || 'Kirana Bill Payment');
+  return `upi://pay?pa=${pa}&pn=${pn}&am=${am}&cu=INR&tn=${tn}`;
+}

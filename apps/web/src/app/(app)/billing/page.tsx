@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState, useCallback } from 'react';
+import Link from 'next/link';
 import {
   Search,
   Plus,
@@ -26,6 +27,7 @@ import {
 import { createClient } from '@/lib/supabase/client';
 import { useShop } from '@/lib/shop-context';
 import { AppShell } from '@/components/AppShell';
+import { UpiQrCode } from '@/components/UpiQrCode';
 
 interface CartItem {
   product: Product;
@@ -466,6 +468,26 @@ export default function BillingPOSPage() {
               ))}
             </div>
 
+            {/* Dynamic UPI QR Code */}
+            {paymentMethod === 'upi' && cart.length > 0 && finalTotal > 0 && (
+              shop?.upi_id ? (
+                <UpiQrCode
+                  upiId={shop.upi_id}
+                  shopName={shop.name}
+                  amount={finalTotal}
+                  note={`Bill at ${shop.name}`}
+                />
+              ) : (
+                <div className="p-sm rounded-md bg-royal-blue-container text-on-royal-blue-container font-body text-body-sm text-center">
+                  Add your Shop UPI ID in{' '}
+                  <Link href="/settings" className="font-label underline">
+                    Settings
+                  </Link>{' '}
+                  to display a live UPI QR code at checkout.
+                </div>
+              )
+            )}
+
             <button
               type="button"
               disabled={cart.length === 0 || submitting}
@@ -564,6 +586,18 @@ export default function BillingPOSPage() {
               <span>Grand Total</span>
               <span className="text-primary tabular-nums">{formatINR(invoice.total)}</span>
             </div>
+
+            {invoice.paymentMethod === 'upi' && shop?.upi_id && invoice.total > 0 && (
+              <div className="mt-md">
+                <UpiQrCode
+                  upiId={shop.upi_id}
+                  shopName={shop.name}
+                  amount={invoice.total}
+                  note={`Invoice ${invoice.invoiceNumber}`}
+                  size={128}
+                />
+              </div>
+            )}
 
             <div className="mt-lg flex justify-end gap-sm print:hidden">
               <button
